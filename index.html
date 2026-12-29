@@ -68,8 +68,8 @@ function nhan(e) {
     diem[+p[1]] = +p[2];
     if (+p[1] === 115) {
       const v = +p[2];
-      $('kc').textContent = v < 5 ? 'Vật cản! ' + v + ' cm' : v >= 400 ? 'Phía trước trống' : v + ' cm';
-      $('kc').style.color = v < 5 ? 'var(--do)' : '';
+      $('kc').textContent = v < 10 ? 'Vật cản! ' + v.toFixed(1) + ' cm' : v >= 400 ? 'Phía trước trống' : v.toFixed(1) + ' cm';
+      $('kc').style.color = v < 10 ? 'var(--do)' : '';
     }
     cheDo(p[3] === '1');
     ve();
@@ -80,7 +80,7 @@ $('ketnoi').onclick = async () => {
   if (!navigator.bluetooth) { $('tt').textContent = 'Hãy mở bằng Chrome, địa chỉ https'; return; }
   try {
     gh?.disconnect();
-    const tb = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: UART });
+    const tb = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: 'HC' }], optionalServices: UART });
     $('tt').textContent = 'Đang kết nối...';
     tb.addEventListener('gattserverdisconnected', () => {
       tx = null; clearInterval(giu); giu = null; $('tt').textContent = 'Mất kết nối';
@@ -117,7 +117,7 @@ function ve() {
   for (const [goc, d] of Object.entries(diem)) {
     const a = (goc - 25) * Math.PI / 180, r = Math.min(d, 100) * 2;
     const x = 210 + Math.cos(a) * r, y = 220 - Math.sin(a) * r;
-    g.strokeStyle = g.fillStyle = d < 5 ? '#ff6b5e' : '#f2b705';
+    g.strokeStyle = g.fillStyle = d < 10 ? '#ff6b5e' : '#f2b705';
     g.lineWidth = 4;
     g.beginPath(); g.moveTo(210, 220); g.lineTo(x, y); g.stroke();
     g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill();
