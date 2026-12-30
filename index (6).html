@@ -75,8 +75,9 @@ function nhan(e) {
     const goc = +m[1], v = +m[2];
     diem[goc] = v;
     if (goc === 115) {
-      $('kc').textContent = v >= 400 ? 'Trống' : v.toFixed(1) + 'cm';
-      $('kc').style.color = v < 10 ? 'var(--do)' : '';
+      const phan = m[0].trim().split(',');
+      const kc = parseFloat(phan[2]);
+      $('kc').textContent = kc.toFixed(1) + "cm";
     }
     cheDo(m[3] === '1');
     ve();
